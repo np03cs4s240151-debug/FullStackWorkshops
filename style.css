@@ -1,0 +1,450 @@
+
+:root {
+  --primary: #1e3a8a;
+  --primary-light: #2563eb;
+  --accent: #0ea5e9;
+  --bg-page: #f8fafc;
+  --bg-card: #ffffff;
+  --text-main: #1e293b;
+  --text-muted: #64748b;
+  --border-color: #e2e8f0;
+  --radius: 10px;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background-color: var(--bg-page);
+  color: var(--text-main);
+  line-height: 1.6;
+}
+
+img, video {
+  max-width: 100%;
+  display: block;
+}
+
+/* =========================================
+   2. Header & Navigation (Flexbox)
+   ========================================= */
+.site-header {
+  background-color: var(--primary);
+  color: #ffffff;
+  padding: 1rem 5%;
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+}
+
+.brand h1 {
+  font-size: 1.5rem;
+  letter-spacing: 0.5px;
+}
+
+.brand p {
+  font-size: 0.85rem;
+  color: #cbd5e1;
+}
+
+.main-nav ul {
+  list-style: none;
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+}
+
+.main-nav a {
+  color: #ffffff;
+  text-decoration: none;
+  font-weight: 500;
+  padding: 0.4rem 0.75rem;
+  border-radius: 6px;
+  transition: background-color 0.25s ease;
+}
+
+.main-nav a:hover {
+  background-color: var(--primary-light);
+}
+
+/* =========================================
+   3. Hero Section
+   ========================================= */
+.hero {
+  background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+  color: #ffffff;
+  padding: 3.5rem 5%;
+  text-align: center;
+}
+
+.hero-content {
+  max-width: 720px;
+  margin: 0 auto;
+}
+
+.hero h2 {
+  font-size: 2rem;
+  margin-bottom: 0.75rem;
+}
+
+.hero p {
+  font-size: 1.05rem;
+  color: #e2e8f0;
+  margin-bottom: 1.5rem;
+}
+
+.btn-primary {
+  display: inline-block;
+  background-color: #ffffff;
+  color: var(--primary);
+  padding: 0.75rem 1.5rem;
+  border-radius: 6px;
+  text-decoration: none;
+  font-weight: 600;
+  transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+.btn-primary:hover {
+  background-color: #f1f5f9;
+  transform: translateY(-2px);
+}
+
+/* =========================================
+   4. Main Layout: Content + Sidebar (CSS Grid)
+   ========================================= */
+.page-layout {
+  max-width: 1240px;
+  margin: 2.5rem auto;
+  padding: 0 5%;
+  display: grid;
+  grid-template-columns: 3fr 1fr;
+  gap: 2rem;
+  align-items: start;
+}
+
+.content-section {
+  margin-bottom: 3rem;
+}
+
+.content-section h2 {
+  font-size: 1.6rem;
+  color: var(--primary);
+  margin-bottom: 0.35rem;
+}
+
+.section-intro {
+  color: var(--text-muted);
+  margin-bottom: 1.5rem;
+}
+
+/* =========================================
+   5. Modules Grid (CSS Grid + Item Spanning)
+   ========================================= */
+.modules-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.5rem;
+}
+
+/* Span the featured card across both columns on desktop */
+.featured-card {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+}
+
+.card {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.08);
+}
+
+.card img {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+}
+
+.featured-card img {
+  height: 100%;
+  min-height: 240px;
+}
+
+.card-body {
+  padding: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.badge {
+  align-self: flex-start;
+  background-color: #dbeafe;
+  color: var(--primary);
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 0.25rem 0.6rem;
+  border-radius: 4px;
+  text-transform: uppercase;
+}
+
+.card-link {
+  color: var(--primary-light);
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+
+.card-link:hover {
+  text-decoration: underline;
+}
+
+/* =========================================
+   6. Multimedia Hub (Flexbox)
+   ========================================= */
+.media-container {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.media-box {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius);
+  padding: 1.25rem;
+}
+
+.media-box video {
+  width: 100%;
+  border-radius: 6px;
+  margin-bottom: 0.75rem;
+}
+
+.audio-box img {
+  width: 100%;
+  height: 160px;
+  object-fit: cover;
+  border-radius: 6px;
+  margin-bottom: 0.75rem;
+}
+
+.audio-box audio {
+  width: 100%;
+  margin-bottom: 0.75rem;
+}
+
+figcaption {
+  font-size: 0.92rem;
+  color: var(--text-muted);
+}
+
+/* =========================================
+   7. Study Materials List (Flexbox)
+   ========================================= */
+.resource-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.resource-list li {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius);
+  padding: 1rem 1.25rem;
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.resource-list p {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+}
+
+.btn-outline {
+  border: 1.5px solid var(--primary-light);
+  color: var(--primary-light);
+  padding: 0.45rem 1rem;
+  border-radius: 6px;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 0.9rem;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.btn-outline:hover {
+  background-color: var(--primary-light);
+  color: #ffffff;
+}
+
+/* =========================================
+   8. Sidebar Widgets
+   ========================================= */
+.sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.sidebar-widget {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius);
+  padding: 1.25rem;
+}
+
+.sidebar-widget h3 {
+  font-size: 1.15rem;
+  color: var(--primary);
+  margin-bottom: 1rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 2px solid var(--border-color);
+}
+
+.notice-list, .quick-links {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.notice-list .date {
+  display: inline-block;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--primary-light);
+  margin-bottom: 0.2rem;
+}
+
+.notice-list p {
+  font-size: 0.9rem;
+  color: var(--text-main);
+}
+
+.quick-links a {
+  color: var(--text-main);
+  text-decoration: none;
+  font-size: 0.95rem;
+  transition: color 0.2s ease;
+}
+
+.quick-links a:hover {
+  color: var(--primary-light);
+  text-decoration: underline;
+}
+
+/* =========================================
+   9. Footer (CSS Grid)
+   ========================================= */
+.site-footer {
+  background-color: #0f172a;
+  color: #cbd5e1;
+  padding: 3rem 5%;
+  margin-top: 2rem;
+}
+
+.footer-grid {
+  max-width: 1240px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2rem;
+}
+
+.site-footer h4 {
+  color: #ffffff;
+  margin-bottom: 0.75rem;
+}
+
+.site-footer ul {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.site-footer a {
+  color: #cbd5e1;
+  text-decoration: none;
+}
+
+.site-footer a:hover {
+  color: #ffffff;
+  text-decoration: underline;
+}
+
+/* =========================================
+   10. Responsive Media Queries
+   ========================================= */
+
+/* Tablet View (<= 900px) */
+@media (max-width: 900px) {
+  .page-layout {
+    grid-template-columns: 1fr; /* Stack main content and sidebar */
+  }
+
+  .featured-card {
+    grid-template-columns: 1fr; /* Stack featured card image & text */
+  }
+
+  .footer-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+/* Mobile View (<= 600px) */
+@media (max-width: 600px) {
+  .site-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .main-nav ul {
+    gap: 0.5rem;
+  }
+
+  .hero h2 {
+    font-size: 1.5rem;
+  }
+
+  .modules-grid {
+    grid-template-columns: 1fr; /* Single column cards on mobile */
+  }
+
+  .footer-grid {
+    grid-template-columns: 1fr;
+  }
+}

@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>StudyHub | Student Learning Resource Platform</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- Header & Navigation (Flexbox) -->
+  <header class="site-header">
+    <div class="brand">
+      <h1>StudyHub</h1>
+      <p>Your Academic Resource Portal</p>
+    </div>
+    <nav class="main-nav" aria-label="Primary Navigation">
+      <ul>
+        <li><a href="#modules">Modules</a></li>
+        <li><a href="#multimedia">Multimedia</a></li>
+        <li><a href="#materials">Study Guides</a></li>
+        <li><a href="#announcements">Notices</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- Hero Banner -->
+  <section class="hero">
+    <div class="hero-content">
+      <h2>Master Full-Stack Development &amp; Computer Science</h2>
+      <p>Access curated lecture notes, video walkthroughs, audio summaries, and weekly workshop guides all in one place.</p>
+      <a href="#modules" class="btn-primary">Explore Modules</a>
+    </div>
+  </section>
+
+  <!-- Main Content + Sidebar Wrapper (CSS Grid) -->
+  <div class="page-layout">
+    
+    <!-- Main Content Area -->
+    <main class="main-content">
+
+      <!-- Section 1: Featured Modules (CSS Grid with Spanning) -->
+      <section id="modules" class="content-section">
+        <h2>Core Academic Modules</h2>
+        <p class="section-intro">Browse active semester modules and download starter repositories.</p>
+
+        <div class="modules-grid">
+          <article class="card featured-card">
+            <img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=800&q=80" alt="Laptop displaying HTML and CSS code on a desk" />
+            <div class="card-body">
+              <span class="badge">Featured</span>
+              <h3>Full-Stack Web Technologies</h3>
+              <p>Learn semantic HTML5, responsive CSS Grid &amp; Flexbox, JavaScript ES6+, and server deployment workflows.</p>
+              <a href="#materials" class="card-link">View Week 1 Syllabus &rarr;</a>
+            </div>
+          </article>
+
+          <article class="card">
+            <img src="https://images.unsplash.com/photo-1555949963-ff9fe0c870eb?auto=format&fit=crop&w=600&q=80" alt="Database schema and server architecture diagram on screen" />
+            <div class="card-body">
+              <h3>Database Systems</h3>
+              <p>Relational modeling, SQL querying, normalization, and indexing strategies.</p>
+              <a href="#materials" class="card-link">Access Labs &rarr;</a>
+            </div>
+          </article>
+
+          <article class="card">
+            <img src="https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?auto=format&fit=crop&w=600&q=80" alt="Lines of green programming logic representing algorithms" />
+            <div class="card-body">
+              <h3>Algorithms &amp; Data Structures</h3>
+              <p>Big-O analysis, trees, graphs, sorting algorithms, and problem-solving patterns.</p>
+              <a href="#materials" class="card-link">Practice Sets &rarr;</a>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- Section 2: Multimedia Hub (<figure>, <figcaption>, <video>, <audio>) -->
+      <section id="multimedia" class="content-section">
+        <h2>Interactive Multimedia Hub</h2>
+        <p class="section-intro">Watch recorded workshop demonstrations or listen to revision podcasts on the go.</p>
+
+        <div class="media-container">
+          <!-- HTML5 Video with Figure & Figcaption -->
+          <figure class="media-box">
+            <video controls poster="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=800&q=80">
+              <source src="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4" type="video/mp4" />
+              Your browser does not support the HTML5 video tag.
+            </video>
+            <figcaption>
+              <strong>Video Lecture 01:</strong> Introduction to Responsive Web Architecture &amp; DevTools Inspection.
+            </figcaption>
+          </figure>
+
+          <!-- HTML5 Audio with Figure & Figcaption -->
+          <figure class="media-box audio-box">
+            <img src="https://images.unsplash.com/photo-1590602847861-f357a9332bbc?auto=format&fit=crop&w=800&q=80" alt="Studio microphone used for recording student revision podcasts" />
+            <audio controls>
+              <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg" />
+              Your browser does not support the HTML5 audio element.
+            </audio>
+            <figcaption>
+              <strong>Audio Revision (12 mins):</strong> Semantic HTML5 Tags &amp; Web Accessibility Essentials.
+            </figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <!-- Section 3: Study Materials List (Flexbox) -->
+      <section id="materials" class="content-section">
+        <h2>Downloadable Study Guides</h2>
+        <ul class="resource-list">
+          <li>
+            <div>
+              <strong>CSS Flexbox &amp; Grid Cheat Sheet (PDF)</strong>
+              <p>Visual reference for alignment, grid tracks, and media queries.</p>
+            </div>
+            <a href="#" class="btn-outline">Download</a>
+          </li>
+          <li>
+            <div>
+              <strong>Git &amp; GitHub Branching Workflow Guide</strong>
+              <p>Step-by-step commands for creating branches, committing, and pushing code.</p>
+            </div>
+            <a href="#" class="btn-outline">Read Guide</a>
+          </li>
+          <li>
+            <div>
+              <strong>Linux SCP Deployment Manual</strong>
+              <p>Instructions for transferring local workshop builds to the college server.</p>
+            </div>
+            <a href="#" class="btn-outline">View Steps</a>
+          </li>
+        </ul>
+      </section>
+
+    </main>
+
+    <!-- Sidebar / Secondary Information Area -->
+    <aside id="announcements" class="sidebar">
+      <section class="sidebar-widget">
+        <h3>Academic Announcements</h3>
+        <ul class="notice-list">
+          <li>
+            <span class="date">Week 1 Deadline</span>
+            <p>Submit your responsive learning platform to the server and push to the <code>week1</code> GitHub branch.</p>
+          </li>
+          <li>
+            <span class="date">Lab Support</span>
+            <p>Drop-in tutoring sessions are available every Wednesday from 2:00 PM – 4:00 PM in Lab 302.</p>
+          </li>
+        </ul>
+      </section>
+
+      <section class="sidebar-widget">
+        <h3>Quick External References</h3>
+        <ul class="quick-links">
+          <li><a href="https://developer.mozilla.org/en-US/docs/Web/HTML" target="_blank" rel="noopener">MDN HTML5 Reference</a></li>
+          <li><a href="https://developer.mozilla.org/en-US/docs/Web/CSS" target="_blank" rel="noopener">MDN CSS Layout Docs</a></li>
+          <li><a href="https://validator.w3.org/" target="_blank" rel="noopener">W3C Markup Validator</a></li>
+        </ul>
+      </section>
+    </aside>
+
+  </div>
+
+  <!-- Footer (CSS Grid) -->
+  <footer class="site-footer">
+    <div class="footer-grid">
+      <div>
+        <h4>StudyHub</h4>
+        <p>Empowering students with open, structured, and accessible computer science resources.</p>
+      </div>
+      <div>
+        <h4>Platform Links</h4>
+        <ul>
+          <li><a href="#modules">Modules</a></li>
+          <li><a href="#multimedia">Multimedia</a></li>
+          <li><a href="#materials">Study Guides</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Contact &amp; Support</h4>
+        <p>Email: support@studyhub.edu.np</p>
+        <p>&copy; 2026 StudyHub Learning Platform. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>
